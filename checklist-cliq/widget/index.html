@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Checklist AI</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #f7f9fc;
+      display: flex;
+      justify-content: center;
+      padding-top: 40px;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 700px;
+      background: white;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+    }
+
+    h2, h3 {
+      margin-top: 0;
+      color: #333;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #dcdcdc;
+      border-radius: 8px;
+      margin: 8px 0;
+      font-size: 15px;
+      outline: none;
+      transition: 0.2s;
+    }
+
+    input:focus, textarea:focus {
+      border-color: #0078ff;
+      box-shadow: 0 0 5px rgba(0,120,255,0.3);
+    }
+
+    button {
+      padding: 10px 18px;
+      font-size: 15px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 5px;
+      transition: 0.2s;
+    }
+
+    .btn-ai {
+      background: #0078ff;
+      color: white;
+    }
+
+    .btn-ai:hover {
+      background: #0063cc;
+    }
+
+    .btn-create {
+      background: #00b36b;
+      color: white;
+    }
+
+    .btn-create:hover {
+      background: #00995a;
+    }
+
+    .section {
+      margin-top: 30px;
+      padding-top: 10px;
+      border-top: 1px solid #ddd;
+    }
+
+    .suggested-item {
+      background: #f0f4ff;
+      padding: 8px 12px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .suggested-item input {
+      width: auto;
+      margin-right: 10px;
+    }
+
+    .checklist-card {
+      background: #fffaf0;
+      padding: 15px;
+      margin-top: 12px;
+      border-radius: 12px;
+      border: 1px solid #ffe0a3;
+    }
+
+    .checklist-card b {
+      font-size: 17px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h2>Checklist AI</h2>
+
+    <input id="title" placeholder="Checklist Title (optional)">
+    <textarea id="plan" rows="4" placeholder="Paste your plan here..."></textarea>
+    <input id="user_prompt" placeholder="Additional instructions (optional)">
+
+    <button class="btn-ai" onclick="generate()">✨ Generate with AI</button>
+    <button class="btn-create" onclick="createChecklist()">📌 Create Checklist</button>
+
+    <div class="section">
+      <h3>Suggested</h3>
+      <div id="suggested"></div>
+    </div>
+
+    <div class="section">
+      <h3>All Checklists</h3>
+      <div id="list"></div>
+    </div>
+  </div>
+
+  <script src="widget.js"></script>
+</body>
+</html>
